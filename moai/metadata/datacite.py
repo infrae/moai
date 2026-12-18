@@ -388,13 +388,6 @@ class DataCite(object):
         except KeyError:
             pass
 
-        # Add base DOI as isVersionOf relation.
-        if 'Base_DOI' in data.get('System', {}) and data['System']['Base_DOI']:
-            relatedIdentifier = NONE.relatedIdentifier(data['System']['Base_DOI'])
-            relatedIdentifier.attrib['relatedIdentifierType'] = 'DOI'
-            relatedIdentifier.attrib['relationType'] = 'IsVersionOf'
-            relatedIdentifiers.append(relatedIdentifier)
-
         if len(relatedIdentifiers) > 0:
             datacite.append(relatedIdentifiers)
 
